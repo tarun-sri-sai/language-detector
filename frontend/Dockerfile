@@ -6,4 +6,4 @@ COPY . .
 RUN npm run build --prod
 
 FROM nginx:stable
-COPY --from=build /app/frontend/dist/frontend /usr/share/nginx/html
+COPY --from=build /app/frontend/dist/frontend/browser /usr/share/nginx/html
