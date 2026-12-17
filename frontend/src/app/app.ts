@@ -1,8 +1,10 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DetectionResult } from './detection-result/detection-result';
+import { PageTitle } from './page-title/page-title';
+import { TextInput } from './text-input/text-input';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [DetectionResult, PageTitle, TextInput],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

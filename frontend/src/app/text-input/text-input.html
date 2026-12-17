@@ -1,0 +1,14 @@
+<div class="h5 form-group">
+  <label class="top-spacing" for="text">Enter Text:</label>
+  <textarea
+    #textarea
+    class="form-control top-spacing"
+    id="text"
+    [value]="text()"
+    (input)="onInput(textarea.value)"
+  ></textarea>
+</div>
+
+@if (!isValidLength()) {
+  <div class="alert alert-warning">Please enter at least {{ minCharacters }} characters</div>
+}
