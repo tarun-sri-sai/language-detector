@@ -1,0 +1,29 @@
+name: Publish Image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  frontend:
+    if: github.ref_name == 'main'
+    uses: tarun-sri-sai/workflows/.github/workflows/publish.yml@main
+    with:
+      context: frontend
+      tag: frontend-latest
+
+  server:
+    if: github.ref_name == 'main'
+    uses: tarun-sri-sai/workflows/.github/workflows/publish.yml@main
+    with:
+      context: server
+      tag: server-latest
